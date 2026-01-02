@@ -20,8 +20,8 @@ Dossier | Rôle | Cas réel
 <!--EndFragment-->
 
 # Navigation dans le système > Commandes essentielles  
-**pwd**  # affiche le répertoire courant  
-**ls**         # liste les fichiers  
+**pwd**&nbsp;&nbsp;&nbsp;&nbsp;# affiche le répertoire courant  
+**ls**&nbsp;&nbsp;&nbsp;&nbsp;   &nbsp;     # liste les fichiers  
 **ls -l **    # liste détaillée  
 **ls -a **     # inclut fichiers cachés  
 **cd /etc**    # change de répertoire  
