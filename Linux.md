@@ -20,13 +20,16 @@ Dossier | Rôle | Cas réel
 <!--EndFragment-->
 
 # Navigation dans le système > Commandes essentielles  
-**pwd**&nbsp;&nbsp;&nbsp;&nbsp;# affiche le répertoire courant  
-**ls**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# liste les fichiers  
-**ls -l **    # liste détaillée  
-**ls -a **     # inclut fichiers cachés  
-**cd /etc**    # change de répertoire  
-**cd ..**      # remonte d’un niveau  
-**cd ~**       # retour au home  
+<!--StartFragment-->
+Commande| Explication
+-- | -- 
+**pwd**| affiche le répertoire courant 
+**ls -l**| Liste détaillée 
+**ls -a**| Inclut les fichiers cachés
+**cd /etc**|Change de repertoire
+**cd ..**|Remonte d'un niveau
+**cd ~**|Retour au Home
+<!--EndFragment-->
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log
