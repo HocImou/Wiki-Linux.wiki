@@ -21,7 +21,7 @@ Dossier | Rôle | Cas réel
 
 # Navigation dans le système > Commandes essentielles  
 **pwd**&nbsp;&nbsp;&nbsp;&nbsp;# affiche le répertoire courant  
-**ls**&nbsp;&nbsp;&nbsp;&nbsp;   &nbsp;     # liste les fichiers  
+**ls**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# liste les fichiers  
 **ls -l **    # liste détaillée  
 **ls -a **     # inclut fichiers cachés  
 **cd /etc**    # change de répertoire  
