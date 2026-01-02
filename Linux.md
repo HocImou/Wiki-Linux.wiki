@@ -62,8 +62,8 @@ cat app.log | grep log     # Afficher les lignes qui contiennent le mot log
 `````
 
 # Cas pratiques
-### 1. Observer le comportement en direct d’un fichier log
+### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
-tail -f logs/app.log
+tail -f logs/app.log | grep ERROR
 `````
 
