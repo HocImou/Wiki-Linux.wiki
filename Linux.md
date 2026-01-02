@@ -19,8 +19,7 @@ Dossier | Rôle | Cas réel
 /tmp | Fichiers temporaires | Nettoyé automatiquement
 <!--EndFragment-->
 
-# Navigation dans le système  
-##Commandes essentielles  
+# Navigation dans le système > Commandes essentielles  
 pwd        # affiche le répertoire courant  
 ls         # liste les fichiers  
 ls -l      # liste détaillée  
