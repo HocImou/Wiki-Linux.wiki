@@ -19,15 +19,15 @@ Dossier | Rôle | Cas réel
 /tmp | Fichiers temporaires | Nettoyé automatiquement
 <!--EndFragment-->
 
-# Navigation dans le système
-##Commandes essentielles
-pwd        # affiche le répertoire courant
-ls         # liste les fichiers
-ls -l      # liste détaillée
-ls -a      # inclut fichiers cachés
-cd /etc    # change de répertoire
-cd ..      # remonte d’un niveau
-cd ~       # retour au home
+# Navigation dans le système  
+##Commandes essentielles  
+pwd        # affiche le répertoire courant  
+ls         # liste les fichiers  
+ls -l      # liste détaillée  
+ls -a      # inclut fichiers cachés  
+cd /etc    # change de répertoire  
+cd ..      # remonte d’un niveau  
+cd ~       # retour au home  
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log
