@@ -4,7 +4,7 @@ Maj+Ctrl+C : Copier
 Maj+Ctrl+V : Coller  
 Maj+Ctrl+F  
 
-
+# Répertoires essentiels
 <!--StartFragment-->
 Dossier | Rôle | Cas réel
 -- | -- | --
