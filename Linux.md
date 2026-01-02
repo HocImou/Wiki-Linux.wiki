@@ -31,6 +31,24 @@ Commande| Explication
 **cd ~**|Retour au Home
 <!--EndFragment-->
 
+# Créer et manipuler des fichiers / dossiers
+```bash
+touch file.txt          # créer un fichier vide
+mkdir test              # créer un dossier
+mkdir -p a/b/c          # créer arborescence
+cp file.txt file2.txt   # copier
+mv file2.txt test/      # déplacer / renommer
+rm file.txt             # supprimer fichier
+rm -r test/             # supprimer dossier
+`````
+# Lire le contenu des fichiers
+```bash
+cat file.txt        # affiche tout (petits fichiers)
+less file.txt       # lecture interactive (recommandé)
+head file.txt       # premières lignes
+tail file.txt       # dernières lignes
+tail -f app.log     # suivi en temps réel (logs)
+`````
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log
 ```bash
