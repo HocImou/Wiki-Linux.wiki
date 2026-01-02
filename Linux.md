@@ -4,8 +4,7 @@ Maj+Ctrl+C : Copier
 Maj+Ctrl+V : Coller  
 Maj+Ctrl+F  
 
-<html>
-<body>
+
 <!--StartFragment-->
 Dossier | Rôle | Cas réel
 -- | -- | --
@@ -20,8 +19,7 @@ Dossier | Rôle | Cas réel
 /tmp | Fichiers temporaires | Nettoyé automatiquement
 
 <!--EndFragment-->
-</body>
-</html>
+
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log
