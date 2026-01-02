@@ -50,10 +50,25 @@ tail file.txt       # dernières lignes
 tail -f app.log     # suivi en temps réel (logs)
 `````
 
-# Redirections
+<!--StartFragment-->
+# Les flux Linux  
+Chaque commande Linux utilise 3 flux:  
+Flux | Nom | Description
+-- | -- | --
+0 | stdin | entrée
+1 | stdout | sortie normale
+2 | stderr | erreurs
+<!--EndFragment-->
+
+Par défaut :  
+* clavier → stdin  
+* écran → stdout / stderr  
+
+# Redirections (>, >>, <)
 ```bash
-ls > files.txt      # écrase le fichier
-ls >> files.txt     # ajoute à la fin
+ls > file.txt      # écrase le fichier
+ls >> file.txt     # ajoute à la fin
+wc -l < file.txt   # Le nombre de lignes de fichier file.txt (Le fichier devient l’entrée de la commande)
 `````
 # Pipes
 ```bash
