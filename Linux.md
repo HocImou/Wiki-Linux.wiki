@@ -49,6 +49,18 @@ head file.txt       # premières lignes
 tail file.txt       # dernières lignes
 tail -f app.log     # suivi en temps réel (logs)
 `````
+
+# Redirections
+```bash
+ls > files.txt      # écrase le fichier
+ls >> files.txt     # ajoute à la fin
+`````
+# Pipes
+```bash
+ls | grep log              # Affichier les fichier qui ont un nom qui contient log
+cat app.log | grep log     # Afficher les lignes qui contiennent le mot log
+`````
+
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log
 ```bash
