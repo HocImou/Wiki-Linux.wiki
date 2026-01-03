@@ -179,8 +179,38 @@ ps aux | less
 
 ### 3- head – Début du fichier
 ```batch
-
+head file.txt
+head -n 20 file.txt
 ```
+> À utiliser quand: 
+> Vérifier le format  
+> Lire les premières lignes (CSV, config)  
+
+### 4- tail – Fin du fichier
+```batch
+tail file.log
+tail -n 20 file.log
+`````
+> À utiliser quand:  
+> Lire les dernières lignes  
+> Logs récents  
+
+### 5- tail -f – Suivi en temps réel (PROD)  
+```batch
+tail -f file.log
+tail -f file.log | grep ERROR
+`````
+> À utiliser quand :  
+> Application en cours d’exécution  
+> Monitoring live  
+
+### 6- Avec filtrage (grep)
+```batch
+grep ERROR file.log
+`````
+> À utiliser quand :  
+> Chercher une info précise  
+> Analyser des logs  
 
 
 # Cas pratiques
