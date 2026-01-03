@@ -177,7 +177,10 @@ ps aux | less
 # → permet de consulter cette sortie propremen
 `````
 
+### 3- head – Début du fichier
+```batch
 
+```
 
 
 # Cas pratiques
