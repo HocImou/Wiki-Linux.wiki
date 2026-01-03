@@ -111,7 +111,7 @@ vi file.txt
 echo "test" > file.txt
 `````
 # Consulter un fichier sous Linux
-* Affichage brut  
+### 1- Affichage brut  
 ```bash
 cat file.txt
 `````
@@ -119,7 +119,7 @@ cat file.txt
 > Fichier très petit  
 > Besoin d’un affichage rapide    
    
-* Lecture interactive Less
+### 2- Lecture interactive Less
 ```batch
 less file.txt
 `````
@@ -129,7 +129,7 @@ less file.txt
 > Besoin de rechercher / naviguer  
 > lire une sortie de commande sans inonder le terminal  
 
-Navigation:  
+* Navigation:  
 <!--StartFragment-->
 Touche | Action
 -- | --
@@ -141,7 +141,7 @@ g | aller au début
 q | Quitter
 <!--EndFragment-->  
 
-Recherche:  
+* Recherche:  
 <!--StartFragment-->
 Touche | Action
 -- | --
@@ -150,9 +150,30 @@ n | occurrence suivante
 N | occurrence précédente
 <!--EndFragment-->
 
-Utilisation avancé  
+* Utilisation avancé :   
+a) Afficher les numéros de ligne :  
+```batch
+less -N file.txt
+`````
 
+b) Suivre un fichier (comme tail -f)   
+```batch
+less +F file.txt
 
+# CTRL + C → quitter le suivi
+`````
+
+c) less avec pipes
+```batch
+ps aux | less
+
+# ps aux
+# → affiche tous les processus du système
+# |
+# → envoie la sortie vers une autre commande
+# less
+# → permet de consulter cette sortie propremen
+`````
 
 
 
