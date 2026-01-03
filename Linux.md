@@ -166,6 +166,7 @@ less +F file.txt
 c) less avec pipes
 ```batch
 kubectl logs pod | less
+ps aux | grep java | less
 ps aux | less
 
 # ps aux
