@@ -60,9 +60,9 @@ Flux | Nom | Description
 2 | stderr | erreurs
 <!--EndFragment-->
 
-Par défaut :  
-* clavier → stdin  
-* écran → stdout / stderr  
+> Par défaut :  
+> * clavier → stdin  
+> * écran → stdout / stderr  
 
 # Redirections (>, >>, <)
 ```bash
@@ -98,18 +98,65 @@ nano file.txt          # Modifier directement | CTRL + O → enregistrer | CTRL 
 vi file.txt
 `````
 
-Modes :  
-i → insertion  
-ESC → commande  
-:w → enregistrer  
-:q → quitter  
-:wq → enregistrer & quitter  
-:q! → quitter sans sauvegarder  
+> Modes :  
+> i → insertion  
+> ESC → commande  
+> :w → enregistrer  
+> :q → quitter  
+> :wq → enregistrer & quitter  
+> :q! → quitter sans sauvegarder  
 
 * Modifier via redirection
 ```bash
 echo "test" > file.txt
 `````
+# Consulter un fichier sous Linux
+* Affichage brut  
+```bash
+cat file.txt
+`````
+> À utiliser quand :  
+> Fichier très petit  
+> Besoin d’un affichage rapide    
+   
+* Lecture interactive Less
+```batch
+less file.txt
+`````
+> À utiliser quand:  
+> Fichier moyen ou gros  
+> Logs de production  
+> Besoin de rechercher / naviguer  
+> lire une sortie de commande sans inonder le terminal  
+
+Navigation:  
+<!--StartFragment-->
+Touche | Action
+-- | --
+↓ / ↑ | ligne par ligne
+PageDown / PageUp | page par page
+Space | page suivante
+G | aller à la fin
+g | aller au début
+q | Quitter
+<!--EndFragment-->  
+
+Recherche:  
+<!--StartFragment-->
+Touche | Action
+-- | --
+/mot | chercher mot
+n | occurrence suivante
+N | occurrence précédente
+<!--EndFragment-->
+
+Utilisation avancé  
+
+
+
+
+
+
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
