@@ -66,16 +66,50 @@ Par défaut :
 
 # Redirections (>, >>, <)
 ```bash
-ls > file.txt      # écrase le fichier
-ls >> file.txt     # ajoute à la fin
-wc -l < file.txt   # Le nombre de lignes de fichier file.txt (Le fichier devient l’entrée de la commande)
+ls > file.txt       # écrase le fichier
+
+# Rediriger les résultats de la commande dans un fichier
+command > error.txt 
+cat app.log | grep ERROR > errors.log
+
+ls >> file.txt      # ajoute à la fin
+wc -l < file.txt    # Le nombre de lignes de fichier file.txt (Le fichier devient l’entrée de la commande)
 `````
-# Pipes
+# Pipes  
+Le pipe envoie la sortie d’une commande vers l’entrée de la suivante.  
 ```bash
-ls | grep log              # Affichier les fichier qui ont un nom qui contient log
+commande1 | commande2
+`````
+```bash
+ls | grep log              # Afficher les fichier qui ont un nom qui contient log
 cat app.log | grep log     # Afficher les lignes qui contiennent le mot log
 `````
+# Modifier un fichier sous Linux  
+* Modifier rapidement
+```bash
+echo "Nouvelle ligne" >> file.txt     #Pas interactif, mais rapide
+`````
+* nano
+```bash
+nano file.txt          # Modifier directement | CTRL + O → enregistrer | CTRL + X → quitter
+`````
+* Vi/Vim
+```bash
+vi file.txt
+`````
 
+Modes :  
+i → insertion  
+ESC → commande  
+:w → enregistrer  
+:q → quitter  
+:wq → enregistrer & quitter  
+:q! → quitter sans sauvegarder  
+
+* Modifier via redirection
+```bash
+echo "test" > file.txt
+`````
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
