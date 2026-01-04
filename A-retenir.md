@@ -1,8 +1,4 @@
-# 🐧 Pense-bête Linux — Fichiers, Redirections, Pipes & less
-
----
-
-## 📁 Phase 1 — Commandes sur les fichiers
+## Commandes sur les fichiers
 
 ### 🔹 Lister et explorer
 ```batch
