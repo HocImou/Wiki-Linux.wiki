@@ -212,6 +212,49 @@ grep ERROR file.log
 > Chercher une info précise  
 > Analyser des logs  
 
+# Permissions & Utilisateurs
+### User vs Group
+User (utilisateur)
+ - Un **user** représente une personne ou un service
+ - Chaque fichier a **un seul propriétaire**
+ - Le propriétaire contrôle principalement le fichier
+
+Group (groupe)
+ - Un **group** est un **ensemble d’utilisateurs**
+ - Un fichier a **un seul groupe associé**
+ - Tous les membres du groupe partagent les mêmes droits  
+
+### Comprendre les permissions
+```batch
+ls -l
+
+# Résultat:
+-rw-r--r-- 1 user dev 2456 fichier.txt
+
+- rw- r-- r--
+│  │   │   │
+│  │   │   └── autres (others)
+│  │   └────── groupe (group)
+│  └────────── propriétaire (user)
+└───────────── type de fichier
+```
+Types de fichiers
+ - `-` : fichier classique
+ - `d` : dossier
+ - `l` : lien symbolique  
+
+Droits et leur signification
+
+| Droit | Fichier | Dossier |
+|-----|--------|--------|
+| r | lire le contenu | lister le dossier |
+| w | modifier | créer / supprimer |
+| x | exécuter | entrer dans le dossier |
+
+⚠️ **Sans `x` sur un dossier, impossible d’y accéder**
+
+### Modifier les permissions (`chmod`)
+
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
