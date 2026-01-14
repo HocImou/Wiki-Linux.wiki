@@ -213,7 +213,7 @@ grep ERROR file.log
 > Analyser des logs  
 
 # Permissions & Utilisateurs
-### User vs Group
+### 1- User vs Group
 User (utilisateur)
  - Un **user** représente une personne ou un service
  - Chaque fichier a **un seul propriétaire**
@@ -254,7 +254,245 @@ Droits et leur signification
 ⚠️ **Sans `x` sur un dossier, impossible d’y accéder**
 
 ### Modifier les permissions (`chmod`)
+* Mode symbolique :
+```batch
+# Ajouter le droit de lecture au propriétaire
+chemod u+r file.txt
 
+#Ajouter le droit d'ecriture au groupe
+chmod g+w file.txt
+
+# Retirer le droit de lecture pour les autres utilisateurs (Others)
+chmod o-r file.txt
+```
+* Mode numérique :  
+Les permissions sont définies par 3 chiffres :  
+            [user][group][others]  
+Chaque chiffre est la somme des droits accordés.   
+Valeur de chaque droit :  
+
+<!--StartFragment-->
+Droit | Lettre | Valeur
+-- | -- | --
+Lecture | r | 4
+Écriture | w | 2
+Exécution | x | 1
+<!--EndFragment-->
+👉 On additionne les valeurs pour obtenir le chiffre.   
+
+Exemple 1 — chmod 755 script.sh
+```batch
+7   5   5
+│   │   │
+│   │   └── others
+│   └────── group
+└────────── user
+```
+
+👤 User = 7  
+r (4) + w (2) + x (1) = 7
+→ rwx
+
+👥 Group = 5  
+r (4) + x (1) = 5
+→ r-x
+
+🌍 Others = 5  
+r (4) + x (1) = 5
+→ r-x
+
+📌 Résultat : 
+rwx r-x r-x
+👉 Script exécutable par tout le monde, mais modifiable uniquement par le propriétaire.
+
+<!--StartFragment--> * Pourquoi ces valeurs sont des standards serveur
+
+Permission | Usage
+-- | --
+755 | scripts, binaires
+644 | fichiers config, code
+700 | scripts sensibles
+600 | secrets, clés
+775 | dossiers partagés
+777 | ❌ à éviter
+<!--EndFragment-->
+
+
+Astuce mentale:  
+
+7 → tout  
+
+6 → lire + écrire  
+
+5 → lire + exécuter  
+
+4 → lire  
+
+0 → rien  
+
+### 🔹 Cas développeur
+```batch
+# Rend un script exécutable
+chmod +x script.sh
+
+# Exécute le script
+./script.sh
+```
+### Propriétaire & groupe (`chown`, `chgrp`)
+* Changer le propriétaire  
+```batch
+# Changer le propriétaire d'un fichier
+shown user file.txt
+
+# Change le propriétaire ET le groupe
+chown user:dev file.txt
+
+# Change propriétaire et groupe sur tout un dossier (Changement Récursif)
+chown -R user:dev dossier/
+```
+### Utilisateurs & groupes
+```batch
+# Affiche le nom de l’utilisateur courant
+whoami
+
+# Affiche l’UID, le GID et les groupes
+id
+
+# Affiche les groupes de l’utilisateur
+groups
+
+# Ajouter un utilisateur
+sudo adduser userdev
+
+# Crée un nouveau groupe nommé dev
+sudo groupadd dev
+
+# Vérifie que le groupe existe
+getent group dev
+
+# Ajoute l’utilisateur au groupe dev
+sudo usermod -aG dev username
+⚠️ `-aG` est **obligatoire** pour ne pas supprimer les groupes existants
+
+# Affiche les membres du groupe docker
+getent group docker
+
+# Liste les groupes et utilisateurs associés
+grep docker /etc/group
+```
+
+### 🎯 Réflexes Dev / DevOps
+
+```batch
+# Vérifier permissions et propriétaire
+ls -l
+
+# Vérifier son identité
+id
+> Le résultat : uid=1000(john) gid=1000(john) groups=1000(john),27(sudo),999(docker)
+   Interprétation :
+     uid → identifiant utilisateur (user principal)
+     gid → groupe principal de l’utilisateur
+     groups → tous les groupes auxquels l’utilisateur appartient
+
+
+# Donner accès à un groupe projet
+chown -R user:dev /opt/app
+chmod -R 775 /opt/app
+
+# Donner accès Docker à un user
+sudo usermod -aG docker $USER
+```
+# Variables d’environnement Linux
+Une variable d’environnement est une clé = valeur, 
+stockée en mémoire par le système
+accessible par le shell, les scripts et les applications
+utilisée pour configurer le comportement sans modifier le code  
+
+👉 Exemple :
+```batch
+JAVA_HOME=/usr/lib/jvm/java-17
+```
+
+### Variables d’environnement les plus importantes 
+* Variables système / utilisateur
+<!--StartFragment--> 
+
+Variable | Rôle
+-- | --
+$USER | utilisateur courant
+$HOME | répertoire personnel
+$PWD | dossier courant
+$PATH | chemins des exécutables
+$SHELL | shell utilisé
+$LANG | langue / locale
+$TERM | type de terminal
+$HOSTNAME | nom de la machine
+<!--EndFragment-->    
+
+* Variables développeur / runtime
+<!--StartFragment--> 
+Variable | Usage
+-- | --
+$JAVA_HOME | JDK
+$SPRING_PROFILES_ACTIVE | profil Spring
+$NODE_ENV | environnement Node
+$MAVEN_HOME | Maven
+$KUBECONFIG | cluster Kubernetes
+$EDITOR | éditeur par défaut
+<!--EndFragment-->
+
+### Lire et afficher les variables
+```batch
+#Liste toutes les variables d’environnement
+printenv
+
+# Variante
+env
+```
+
+* Variable spécifique :
+```batch
+echo $HOME
+echo $PATH
+
+```
+### Créer une variable d’environnement
+* Temporaire (session courante)
+```batch
+export MY_VAR=ma_valeur
+
+```
+> Disponible:  
+> dans le terminal courant  
+> dans les processus enfants  
+> ❌ Disparaît à la fermeture du terminal  
+
+* Persistante (utilisateur)  
+Dans ~/.bashrc ou ~/.profile :  
+```batch
+# Ouvrir  ~/.bashrc
+nano ~/.bashrc
+
+# Ajouter une variable (Coller la ligne ci-dessous dans le nano)
+export MY_VAR=ma_valeur
+
+# Appliquer sans redémarrer le terminal
+source ~/.bashrc
+
+# Afficher la variable
+echo $MY_VAR
+
+```
+> Rôle de ~/.bashrc et ~/.profile:    
+> Ces fichiers sont des scripts exécutés automatiquement par Linux   
+> ~/.bashrc  
+> ➜ exécuté à chaque ouverture de terminal  
+
+> ~/.profile  
+> ➜ exécuté à la connexion utilisateur  
+
+> 👉 En y mettant une variable, elle sera recréée automatiquement.  
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
