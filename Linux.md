@@ -586,6 +586,7 @@ java -jar app.jar
 
 <br>  
 <br>  
+    
 * Lister les processus  
 ```batch
 # Affiche les processus du terminal courant uniquement.
@@ -621,6 +622,7 @@ ps aux | grep java
 ```  
    <br>  
  <br>  
+  
 * En temp réel  
 ```batch
 top
