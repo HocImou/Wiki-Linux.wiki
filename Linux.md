@@ -566,7 +566,7 @@ PATH=$PATH:$JAVA_HOME/bin
 ```
 
 # Processus & services Linux
-### Processus
+## Processus Linux  
 Un processus est, Un programme en cours d’exécution, avec :  
  un PID (Process ID)    
  un parent (PPID)    
@@ -590,7 +590,7 @@ java -jar app.jar
 <br>  
 <br>  
     
-* Lister les processus  
+### Lister les processus  
 ```batch
 # Affiche les processus du terminal courant uniquement.
 ps
@@ -619,14 +619,14 @@ Colonnes importantes :
  <br>  
  <br>  
 
-* Rechercher   
+### Rechercher   
 ```batch
 ps aux | grep java
 ```  
    <br>  
  <br>  
   
-* En temp réel  
+### En temp réel  
 ```batch
 top
 ```
@@ -638,7 +638,7 @@ top
 > > Très utile pour :  voir un process Java qui consomme trop et diagnostiquer un batch bloqué  
     
  
-* États d’un processus
+### États d’un processus
 <!--StartFragment-->
 
 État | Signification
@@ -651,9 +651,55 @@ T | Stopped
 
 > 👉 Un zombie = processus terminé mais non récupéré par le parent  
 > 👉 Mauvaise gestion côté application ou script
-<!--EndFragment-->
+<!--EndFragment-->  
+<br>  
+<br>  
+    
+### Hiérarchie des processus (parent / enfant)
+```batch
+ps -ef
+```  
+> -e → tous les processus  
+> -f → format complet  
+> Regarde : PID, PPID   
 
+<br>  
+<br>  
+    
+### Tuer un process  
+```batch
+kill <PID_parent>
 
+```
+
+> Si on tue le parent les enfants meurent (sauf exceptions).  
+
+<br>  
+<br>      
+
+## Services Linux (daemons)
+
+Processus vs service
+<!--StartFragment-->
+Processus | Service
+-- | --
+Manuel | Automatique
+Lié à un terminal | En arrière-plan
+Temporaire | Persistant
+Utilisateur | Systèm
+<!--EndFragment-->  
+  
+<br>  
+  
+* Exemples de services :  
+ssh  
+nginx  
+docker  
+postgresql  
+backend Spring Boot  
+<br>  
+    
+### systemd : le chef d’orchestre
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
