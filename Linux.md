@@ -584,7 +584,9 @@ java -jar app.jar
 > 3. lui donne un PID  
 > 4. lui transmet l’environnement (PATH, JAVA_HOME, etc.)  
 
-* Lister les processus
+<br>  
+<br>  
+* Lister les processus  
 ```batch
 # Affiche les processus du terminal courant uniquement.
 ps
@@ -608,14 +610,18 @@ Colonnes importantes :
 > u → affichage détaillé (user, CPU, mémoire)   
 > x → processus sans terminal (services, daemons)  
 
-> > 👉 C’est la commande de base pour debugger un service.
+> > 👉 C’est la commande de base pour debugger un service.  
 
-* Rechercher 
+ <br>  
+ <br>  
+
+* Rechercher   
 ```batch
 ps aux | grep java
-```
-
-* En temp réel
+```  
+   <br>  
+ <br>  
+* En temp réel  
 ```batch
 top
 ```
@@ -624,9 +630,9 @@ top
 >  - RAM
 >  - état (running, sleeping…)  
     
-> > Très utile pour :  voir un process Java qui consomme trop et diagnostiquer un batch bloqué
-
-
+> > Très utile pour :  voir un process Java qui consomme trop et diagnostiquer un batch bloqué  
+    
+ 
 * États d’un processus
 <!--StartFragment-->
 
