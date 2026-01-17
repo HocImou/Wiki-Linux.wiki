@@ -562,18 +562,17 @@ JAVA_HOME=/usr/lib/jvm/java-17
 PATH=$PATH:$JAVA_HOME/bin
 ```
 
-# Héritage des variables & processus
-Un processus est un programme en cours d’exécution.
-Quand tu ouvres un terminal, un shell (bash) démarre, ce shell est un processus
-chaque commande lance un processus enfant. Un processus enfant hérite des variables d’environnement du parent.
 # Processus & services Linux
 ### Processus
 Un processus est, Un programme en cours d’exécution, avec :  
-- un PID (Process ID)  
-- un parent (PPID)  
-- un environnement  
-- des droits  
-- un état  
+ un PID (Process ID)    
+ un parent (PPID)    
+ un environnement  
+ des droits  
+ un état  
+    
+> Quand tu ouvres un terminal, un shell (bash) démarre, ce shell est un processus
+> chaque commande lance un processus enfant. Un processus enfant hérite des variables d’environnement du parent.
     
 Exemple :  
 ```batch
@@ -611,12 +610,12 @@ Colonnes importantes :
 
 > > 👉 C’est la commande de base pour debugger un service.
 
-### Rechercher 
+* Rechercher 
 ```batch
 ps aux | grep java
 ```
 
-### En temp réel
+* En temp réel
 ```batch
 top
 ```
