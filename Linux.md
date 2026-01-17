@@ -469,7 +469,7 @@ export MY_VAR=ma_valeur
 > ❌ Disparaît à la fermeture du terminal  
 
 * Persistante (utilisateur)  
-Dans ~/.bashrc ou ~/.profile :  
+Dans les fichiers cachés qui se trouve dans home ~/.bashrc ou ~/.profile :  
 ```batch
 # Ouvrir  ~/.bashrc
 nano ~/.bashrc
@@ -484,15 +484,165 @@ source ~/.bashrc
 echo $MY_VAR
 
 ```
-> Rôle de ~/.bashrc et ~/.profile:    
-> Ces fichiers sont des scripts exécutés automatiquement par Linux   
-> ~/.bashrc  
-> ➜ exécuté à chaque ouverture de terminal  
+>  Rôle de ~/.bashrc et ~/.profile :   
+> > Ces fichiers sont des scripts exécutés automatiquement par Linux   
+> >  
+> > ~/.bashrc   
+> > ➜ exécuté à chaque ouverture de terminal  
+> > ➜ À mettre dedans: Variables globales utilisateur, Initialisation de l’environnement, PATH, JAVA_HOME, LANG   
+> > Exemple:  
+> > ```batch
+> > export JAVA_HOME=/usr/lib/jvm/java-17  
+> > export PATH=$PATH:$JAVA_HOME/bin   
+> > ```
+> > ~/.profile    
+> > ➜ exécuté à la connexion utilisateur  
+> > ➜ À mettre dedans: Aliases, Fonctions, Variables liées au shell, Prompt  
+> > Exemple:  
+> > ```batch
+> > alias ll='ls -lh'  
+> > export EDITOR=nano  
+> > ```
+> > 👉 En y mettant une variable, elle sera recréée automatiquement.  
+> > .profile → environnement utilisateur
+> > .bashrc → confort du shell  
+  
+* Variables système globales & $PATH  
+ 1. /etc/environment :  est un fichier système lu : au login, pour tous les utilisateurs indépendamment du shell (bash, sh, zsh…)  
 
-> ~/.profile  
-> ➜ exécuté à la connexion utilisateur  
+👉 Ce n’est PAS un script, juste des paires clé=valeur.
+```batch
+JAVA_HOME=/usr/lib/jvm/java-17
+SPRING_PROFILES_ACTIVE=prod
+```
+> Ces variables sont :  
+> - disponibles pour tous les users  
+> - accessibles par les applications  
+> - persistantes après reboot  
+  
+> Quand l’utiliser ?  
+> ✔️ Outils système  
+> ✔️ Variables communes  
+> ✔️ Serveurs multi-utilisateurs  
+> ✔️ Services (Java, Docker, agents)   
+  
+ 2. $PATH — la variable la plus critique  
+Quand on tape une commande comme ls, Linux cherche un exécutable, son chemin se trouve dans $PATH.  
+    
+* Ajouter un outil au PATH :  
+```batch 
+Tu installes un outil dans :
+/opt/mytool/bin/mytool
 
-> 👉 En y mettant une variable, elle sera recréée automatiquement.  
+# Sans PATH
+/opt/mytool/bin/mytool
+
+#Avec PATH 
+mytool
+
+Ajout dans PATH
+export PATH=$PATH:/opt/mytool/bin
+
+# Attention risque d'ecraser la PHATH !!!!!!!!!
+export PATH=/opt/mytool/bin
+
+```
+
+> Bonnes pratiques serveur  
+> 1. Toujours ajouter au PATH ($PATH:...)  
+> 2. Modifier le PATH :  
+>  - .profile (user)  
+>  - /etc/environment (global)  
+>   
+> Tester avant de fermer la session
+
+* Cas DevOps réels
+```batch
+JAVA_HOME=/usr/lib/jvm/java-17
+PATH=$PATH:$JAVA_HOME/bin
+```
+
+# Héritage des variables & processus
+Un processus est un programme en cours d’exécution.
+Quand tu ouvres un terminal, un shell (bash) démarre, ce shell est un processus
+chaque commande lance un processus enfant. Un processus enfant hérite des variables d’environnement du parent.
+# Processus & services Linux
+### Processus
+Un processus est, Un programme en cours d’exécution, avec :  
+- un PID (Process ID)  
+- un parent (PPID)  
+- un environnement  
+- des droits  
+- un état  
+    
+Exemple :  
+```batch
+java -jar app.jar
+```
+> Linux :  
+> 1. charge le binaire java  
+> 2. crée un processus  
+> 3. lui donne un PID  
+> 4. lui transmet l’environnement (PATH, JAVA_HOME, etc.)  
+
+* Lister les processus
+```batch
+# Affiche les processus du terminal courant uniquement.
+ps
+```
+```batch
+ps aux
+
+# Résultats
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.2  0.2 225332  9052 ?        Ss   09:05   0:02 /sbin/init spla
+
+Colonnes importantes :
+> USER : propriétaire
+> PID : identifiant du processus
+> %CPU / %MEM : ressources
+> COMMAND : commande lancée
+
+```
+> Explication :  
+> a → processus de tous les utilisateurs  
+> u → affichage détaillé (user, CPU, mémoire)   
+> x → processus sans terminal (services, daemons)  
+
+> > 👉 C’est la commande de base pour debugger un service.
+
+### Rechercher 
+```batch
+ps aux | grep java
+```
+
+### En temp réel
+```batch
+top
+```
+> Vue temps réel des processus :
+>  - CPU
+>  - RAM
+>  - état (running, sleeping…)  
+    
+> > Très utile pour :  voir un process Java qui consomme trop et diagnostiquer un batch bloqué
+
+
+* États d’un processus
+<!--StartFragment-->
+
+État | Signification
+-- | --
+R | Running
+S | Sleeping
+D | Waiting IO
+Z | Zombie (⚠️)
+T | Stopped
+
+> 👉 Un zombie = processus terminé mais non récupéré par le parent  
+> 👉 Mauvaise gestion côté application ou script
+<!--EndFragment-->
+
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
