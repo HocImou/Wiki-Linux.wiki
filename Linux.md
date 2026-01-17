@@ -111,7 +111,7 @@ vi file.txt
 echo "test" > file.txt
 `````
 # Consulter un fichier sous Linux
-### 1- Affichage brut  
+###  Affichage brut  
 ```bash
 cat file.txt
 `````
@@ -119,7 +119,7 @@ cat file.txt
 > Fichier très petit  
 > Besoin d’un affichage rapide    
    
-### 2- Lecture interactive Less
+###  Lecture interactive Less
 ```batch
 less file.txt
 `````
@@ -177,7 +177,7 @@ ps aux | less
 # → permet de consulter cette sortie propremen
 `````
 
-### 3- head – Début du fichier
+### head – Début du fichier
 ```batch
 head file.txt
 head -n 20 file.txt
@@ -186,7 +186,7 @@ head -n 20 file.txt
 > Vérifier le format  
 > Lire les premières lignes (CSV, config)  
 
-### 4- tail – Fin du fichier
+### tail – Fin du fichier
 ```batch
 tail file.log
 tail -n 20 file.log
@@ -195,7 +195,7 @@ tail -n 20 file.log
 > Lire les dernières lignes  
 > Logs récents  
 
-### 5- tail -f – Suivi en temps réel (PROD)  
+### tail -f – Suivi en temps réel (PROD)  
 ```batch
 tail -f file.log
 tail -f file.log | grep ERROR
@@ -204,7 +204,7 @@ tail -f file.log | grep ERROR
 > Application en cours d’exécution  
 > Monitoring live  
 
-### 6- Avec filtrage (grep)
+###  Avec filtrage (grep)
 ```batch
 grep ERROR file.log
 `````
