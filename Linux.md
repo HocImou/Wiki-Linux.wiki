@@ -213,7 +213,7 @@ grep ERROR file.log
 > Analyser des logs  
 
 # Permissions & Utilisateurs
-### 1- User vs Group
+###  Définitions  
 User (utilisateur)
  - Un **user** représente une personne ou un service
  - Chaque fichier a **un seul propriétaire**
@@ -330,7 +330,9 @@ Astuce mentale:
 
 0 → rien  
 
-### 🔹 Cas développeur
+<br>  
+    
+* Cas développeur
 ```batch
 # Rend un script exécutable
 chmod +x script.sh
@@ -380,8 +382,9 @@ getent group docker
 # Liste les groupes et utilisateurs associés
 grep docker /etc/group
 ```
-
-### 🎯 Réflexes Dev / DevOps
+<br>  
+    
+* Réflexes Dev / DevOps
 
 ```batch
 # Vérifier permissions et propriétaire
