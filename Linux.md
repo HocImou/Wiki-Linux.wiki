@@ -588,7 +588,6 @@ java -jar app.jar
 > 4. lui transmet l’environnement (PATH, JAVA_HOME, etc.)  
 
 <br>  
-<br>  
     
 ### Lister les processus  
 ```batch
@@ -617,7 +616,6 @@ Colonnes importantes :
 > > 👉 C’est la commande de base pour debugger un service.  
 
  <br>  
- <br>  
 
 ### Rechercher   
 ```batch
@@ -636,8 +634,9 @@ top
 >  - état (running, sleeping…)  
     
 > > Très utile pour :  voir un process Java qui consomme trop et diagnostiquer un batch bloqué  
-    
- 
+
+ <br>     
+   
 ### États d’un processus
 <!--StartFragment-->
 
