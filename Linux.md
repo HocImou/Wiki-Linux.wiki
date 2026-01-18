@@ -698,7 +698,24 @@ postgresql
 backend Spring Boot  
 <br>  
     
-### systemd : le chef d’orchestre
+### systemd : le chef d’orchestre  
+systemd est : Le gestionnaire de services et processus système  
+Il :  
+démarre les services au boot  
+surveille leur état  
+les redémarre si crash  
+gère leur environnement  
+
+<br>  
+  
+### La commande systemctl  
+Interface principale pour parler à systemd.  
+<br>  
+  
+* Vérifier l’état d’un service
+
+
+
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
