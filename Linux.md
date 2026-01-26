@@ -746,7 +746,15 @@ systemctl disable nginx
 <br>  
   
 * Un service systemd = un environnement contrôlé
-Un service n’hérite PAS de ton .bashrc ou .profile.
+Un service n’hérite PAS de ton .bashrc ou .profile. Pas de shell interactif et un environnement minimal et sécurisé.
+
+<br>  
+  
+* Voir l’environnement d’un service 
+```batch
+systemctl show my-service
+```
+
 
 
 # Cas pratiques
