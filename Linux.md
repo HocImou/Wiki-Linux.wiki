@@ -713,7 +713,40 @@ Interface principale pour parler à systemd.
 <br>  
   
 * Vérifier l’état d’un service
+```batch
+systemctl status ssh
+```
+> Détail :  
+> actif / inactif  
+> PID du service  
+> logs récents  
+> erreurs éventuelles  
 
+> > C’est LA commande réflexe quand “ça ne marche pas”.  
+
+<br>  
+   
+* Démarrer/Arrêter un service  
+```batch
+# Démarrer nginx
+systemctl start nginx
+
+# Arrêter nginx
+systemctl stop nginx
+```  
+<br>  
+   
+* Activer/ désactiver un service au démarrage  
+```batch
+systemctl enable nginx
+
+systemctl disable nginx
+
+```
+<br>  
+  
+* Un service systemd = un environnement contrôlé
+Un service n’hérite PAS de ton .bashrc ou .profile.
 
 
 # Cas pratiques
