@@ -753,9 +753,63 @@ Un service n’hérite PAS de ton .bashrc ou .profile. Pas de shell interactif e
 * Voir l’environnement d’un service 
 ```batch
 systemctl show my-service
+# ou bien
+systemctl show my-service | grep Environment
 ```
 
+<br>  
 
+* Kill proprement un processus
+```batch
+kill PID
+# arrêt brutal
+kill -9 PID
+```
+
+<br>  
+  
+* définir des variables pour un service  
+Un service systemd :  
+❌ n’utilise PAS ~/.bashrc  
+❌ n’utilise PAS ~/.profile  
+❌ n’hérite PAS de shell  
+
+> 👉 Il démarre dans un environnement isolé et sécurisé  
+> > Donc si une application a besoin de variables 👉 Il faudra les définir dans systemd  
+<br>  
+  
+* Où définir les variables pour un service ?  
+1. Méthode 1 — Directement dans le fichier .service (la plus courante)  
+Exemple : /etc/systemd/system/my-app.service  
+```batch
+Description=Application Spring Boot
+After=network.target
+
+[Service]
+User=appuser
+WorkingDirectory=/opt/my-app
+
+# Variables d'environnement---------------------
+Environment="JAVA_HOME=/usr/lib/jvm/java-17"    |
+Environment="SPRING_PROFILES_ACTIVE=prod"       |
+Environment="DB_HOST=localhost"                 |
+#------------------------------------------------
+
+ExecStart=/usr/bin/java -jar app.jar
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+<br>  
+  
+* Appliquer les changements  
+```batch
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+sudo systemctl restart my-app
+```
+> 📌 Obligatoire sinon systemd ignore les changements  
 
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
