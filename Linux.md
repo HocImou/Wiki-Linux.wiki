@@ -811,6 +811,50 @@ sudo systemctl restart my-app
 ```
 > 📌 Obligatoire sinon systemd ignore les changements  
 
+<br>  
+  
+2. Méthode 2 — EnvironmentFile (fichier externe)  
+- Un fichier : /etc/my-app/my-app.env  
+```batch
+JAVA_HOME=/usr/lib/jvm/java-17
+SPRING_PROFILES_ACTIVE=prod
+DB_HOST=localhost
+```
+- Un fichier service
+```batch
+EnvironmentFile=/etc/my-app/my-app.env <-----------------
+ExecStart=/usr/bin/java -jar app.jar
+```
+> Avantages
+> > variables séparées du service  
+> > plus propre  
+> > facile à modifier  
+> > compatible Ansible / Kubernetes / Vault  
+<br>  
+  
+3. Méthode 3 — Override systemd (sans toucher au fichier)
+```batch
+sudo systemctl edit my-app
+# Cela ouvre un fichier override :
+[Service]
+Environment="SPRING_PROFILES_ACTIVE=recette"
+```
+> 📌 systemd fusionne avec le fichier original. 👉 Très important en environnement contrôlé.
+  
+<br>
+  
+* PATH et services (point critique sécurité)
+```batch
+# Par défaut :
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+
+# ❌ Risque :mauvais binaire, fail au démarrage
+ExecStart=java -jar app.jar
+
+#Toujours :
+ExecStart=/usr/bin/java -jar app.jar
+```
+
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
 ```bash
