@@ -814,31 +814,66 @@ sudo systemctl restart my-app
 <br>  
   
 2. Méthode 2 — EnvironmentFile (fichier externe)  
-- Un fichier : /etc/my-app/my-app.env  
+[ 1 service = 1 fichier .service + 1 fichier .env ]  
+- fichier .service:   
+décrit comment démarrer le service, il a une structure stable   
+Ce fichier est : versionné, auditable, stable dans le temps  
+Exemple : 
 ```batch
-JAVA_HOME=/usr/lib/jvm/java-17
-SPRING_PROFILES_ACTIVE=prod
-DB_HOST=localhost
-```
-- Un fichier service
-```batch
-EnvironmentFile=/etc/my-app/my-app.env <-----------------
+[Service]
+User=appuser
+EnvironmentFile=/etc/my-app/my-app.env
+EnvironmentFile=/etc/my-app/my-app-secrets.env
+WorkingDirectory=/opt/my-app
 ExecStart=/usr/bin/java -jar app.jar
+Restart=always
 ```
-> Avantages
-> > variables séparées du service  
-> > plus propre  
-> > facile à modifier  
-> > compatible Ansible / Kubernetes / Vault  
+- fichier .env:   
+contient la configuration métier et technique, change selon l’environnement  
+Ce fichier est : différent en dev / recette / prod, souvent non versionné, géré par DevOps / CI  
+Exemple :   
+```batch
+SPRING_PROFILES_ACTIVE=prod
+DB_HOST=db-prod
+DB_PORT=5432
+JAVA_OPTS=-Xms512m -Xmx1024m
+
+```
+
+<!--StartFragment-->Comparaison avec Docker / Kubernetes (important)
+
+systemd | Docker | Kubernetes
+-- | -- | --
+.service | Dockerfile | Deployment
+.env | env_file | ConfigMap / Secret
+<!--EndFragment-->  
+
+
+
+
+Cas réel:  
+/etc/my-app/  
+ ├── my-app.service  
+ ├── my-app.env  
+ └── secrets.env (permissions strictes)  
+
+> 🔐 Sécurité (très important)  
+> Les fichiers .env peuvent avoir des droits :  chmod 600 my-app.env
+> Le .service est souvent lisible par tous  
+> Meilleure gestion des secrets  
+
 <br>  
   
-3. Méthode 3 — Override systemd (sans toucher au fichier)
+3. Méthode 3 — Override systemd (sans toucher au fichier)  
+paquets installés via apt  
 ```batch
-sudo systemctl edit my-app
+sudo systemctl edit docker
 # Cela ouvre un fichier override :
 [Service]
-Environment="SPRING_PROFILES_ACTIVE=recette"
+Environment="HTTP_PROXY=http://proxy:8080"
 ```
+> ✔️ Très utilisé en infra / ops
+> ❌ Rarement utilisé par les devs seuls
 > 📌 systemd fusionne avec le fichier original. 👉 Très important en environnement contrôlé.
   
 <br>
