@@ -813,7 +813,7 @@ sudo systemctl restart my-app
 
 <br>  
   
-2. Méthode 2 — EnvironmentFile (fichier externe)  
+2. Méthode 2 — Fichier d’environnement externe (best practice prod)  — EnvironmentFile
 [ 1 service = 1 fichier .service + 1 fichier .env ]  
 - fichier .service:   
 décrit comment démarrer le service, il a une structure stable   
@@ -822,6 +822,8 @@ Exemple :
 ```batch
 [Service]
 User=appuser
+
+# EnvironmentFile = injecter une configuration dans un service, pas dans le système
 EnvironmentFile=/etc/my-app/my-app.env
 EnvironmentFile=/etc/my-app/my-app-secrets.env
 WorkingDirectory=/opt/my-app
@@ -861,6 +863,11 @@ Cas réel:
 > Les fichiers .env peuvent avoir des droits :  chmod 600 my-app.env
 > Le .service est souvent lisible par tous  
 > Meilleure gestion des secrets  
+
+4️⃣ Audit & conformité  
+Le même .service sur tous les environnements  
+seules les variables changent  
+traçabilité claire  
 
 <br>  
   
