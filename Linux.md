@@ -864,16 +864,6 @@ EnvironmentFile=/etc/my-app/secrets.env
 > ➡️ une variable peut être écrasée  
 <br>  
   
-<!--StartFragment-->Comparaison avec Docker / Kubernetes (important)
-
-systemd | Docker | Kubernetes
--- | -- | --
-.service | Dockerfile | Deployment
-.env | env_file | ConfigMap / Secret
-<!--EndFragment-->  
-
-
-
 
 Cas réel:  
 /etc/my-app/  
@@ -919,9 +909,111 @@ ExecStart=java -jar app.jar
 ExecStart=/usr/bin/java -jar app.jar
 ```
 
+#### Différence Environment= vs EnvironmentFile= 
+- Environment=
+```batch
+Environment="JAVA_HOME=/usr/lib/jvm/java-17"
+
+```
+> Caractéristiques :  
+> > défini directement dans le .service  
+> > lisible par tous  
+> > rapide  
+> > peu flexible  
+
+> Usage recommandé :  
+> > variables techniques  
+> > stables  
+> > non sensibles  
+- EnvironmentFile=  
+```batch
+EnvironmentFile=/etc/my-app/my-app.env
+
+```
+> Caractéristiques :  
+> > fichier externe  
+> > permissions contrôlées  
+> > modifiable sans toucher au service  
+> > compatible CI/CD  
+
+> Usage recommandé :  
+> > configuration métier  
+> > secrets  
+> > profils  
+> > ports  
+<br>  
+  
+### Comment debugger une variable absente  
+* Étape 1 — Vérifier le fichier : 
+```batch
+sudo cat /etc/my-app/my-app.env
+
+``` 
+> 👉 Attention à :  
+> espaces  
+> fautes de frappe  
+> = mal placé  
+* Étape 2 — Vérifier que systemd la voit  
+```batch
+systemctl show my-app | grep Environment
+
+``` 
+* Étape 3 — Vérifier dans le processus  
+```batch
+#Récuperer le MainPID
+sudo systemctl show my-app --property=MainPID
+
+# Afficher l'environnement réel
+sudo cat /proc/<PID>/environ | tr '\0' '\n'
+
+``` 
+* Étape 4 — Vérifier les logs  
+```batch
+journalctl -u my-app -xe
+```
+### systemd vs Docker vs Kubernetes
+<!--StartFragment-->
+systemd | Docker | Kubernetes
+-- | -- | --
+.service | Dockerfile | Deployment
+Environment | ENV | env
+EnvironmentFile | --env-file | ConfigMap
+secrets.env | --secret | Secret
+
+<!--EndFragment-->
+
+* Exemple Docker :  
+```batch
+docker run --env-file my-app.env my-image
+# identique à 
+EnvironmentFile=my-app.env
+```
+* Exemple Kubernetes  
+```batch
+envFrom:
+  - configMapRef:
+      name: my-app-config
+  - secretRef:
+      name: my-app-secrets
+
+# Identique à plusieurs EnvironmentFile
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Cas pratiques
 ### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
-```bash
-tail -f logs/app.log | grep ERROR
-`````
+
+  
+
 
