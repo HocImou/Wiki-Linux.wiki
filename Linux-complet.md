@@ -1012,7 +1012,7 @@ envFrom:
 
 
 # Cas pratiques
-### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR
+### 1. Observer le comportement en direct d’un fichier log et afficher uniquement les lignes qui contiennent le mot ERROR  
 
   
 
