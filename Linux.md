@@ -712,7 +712,7 @@ gère leur environnement
 Interface principale pour parler à systemd.  
 <br>  
   
-* Vérifier l’état d’un service
+### Vérifier l’état d’un service
 ```batch
 systemctl status ssh
 ```
@@ -726,7 +726,7 @@ systemctl status ssh
 
 <br>  
    
-* Démarrer/Arrêter un service  
+### Démarrer/Arrêter un service  
 ```batch
 # Démarrer nginx
 systemctl start nginx
@@ -736,7 +736,7 @@ systemctl stop nginx
 ```  
 <br>  
    
-* Activer/ désactiver un service au démarrage  
+### Activer/ désactiver un service au démarrage  
 ```batch
 systemctl enable nginx
 
@@ -750,7 +750,7 @@ Un service n’hérite PAS de ton .bashrc ou .profile. Pas de shell interactif e
 
 <br>  
   
-* Voir l’environnement d’un service 
+### Voir l’environnement d’un service 
 ```batch
 systemctl show my-service
 # ou bien
@@ -759,7 +759,7 @@ systemctl show my-service | grep Environment
 
 <br>  
 
-* Kill proprement un processus
+### Kill proprement un processus
 ```batch
 kill PID
 # arrêt brutal
@@ -768,7 +768,7 @@ kill -9 PID
 
 <br>  
   
-* définir des variables pour un service  
+### définir des variables pour un service  
 Un service systemd :  
 ❌ n’utilise PAS ~/.bashrc  
 ❌ n’utilise PAS ~/.profile  
@@ -778,8 +778,8 @@ Un service systemd :
 > > Donc si une application a besoin de variables 👉 Il faudra les définir dans systemd  
 <br>  
   
-* Où définir les variables pour un service ?  
-1. Méthode 1 — Directement dans le fichier .service (la plus courante)  
+### Où définir les variables pour un service ?  
+#### 1. Méthode 1 — Directement dans le fichier .service (la plus courante)  
 Exemple : /etc/systemd/system/my-app.service  
 ```batch
 Description=Application Spring Boot
@@ -813,7 +813,7 @@ sudo systemctl restart my-app
 
 <br>  
   
-2. Méthode 2 — Fichier d’environnement externe (best practice prod)  — EnvironmentFile  
+#### 2. Méthode 2 — Fichier d’environnement externe (best practice prod)  — EnvironmentFile  
 [ 1 service = 1 fichier .service + 1 fichier .env ]  
 - fichier .service:   
 décrit comment démarrer le service, il a une structure stable   
@@ -853,10 +853,11 @@ JAVA_OPTS=-Xms512m -Xmx1024m
  APP_ENV=production  # ✅ Bon
 
 ```
-Remarque;  
+📌 Remarque  
 On pourrais tout à fait avoir plusieurs fichiers env :  
 ```batch
-EnvironmentFile=/etc/my-app/my-app.env
+EnvironmentFile=/etc/my-app/base.env
+EnvironmentFile=/etc/my-app/prod.env
 EnvironmentFile=/etc/my-app/secrets.env
 ```
 > ➡️ systemd les lit dans l’ordre  
@@ -881,18 +882,18 @@ Cas réel:
  └── secrets.env (permissions strictes)  
 
 > 🔐 Sécurité (très important)  
-> Les fichiers .env peuvent avoir des droits :  chmod 600 my-app.env
-> Le .service est souvent lisible par tous  
-> Meilleure gestion des secrets  
+> > Les fichiers .env peuvent avoir des droits :  chmod 600 my-app.env
+> > Le .service est souvent lisible par tous  
+> > Meilleure gestion des secrets  
 
-4️⃣ Audit & conformité  
-Le même .service sur tous les environnements  
-seules les variables changent  
-traçabilité claire  
+> 4️⃣ Audit & conformité  
+> > Le même .service sur tous les environnements  
+> > seules les variables changent  
+> > traçabilité claire  
 
 <br>  
   
-3. Méthode 3 — Override systemd (sans toucher au fichier)  
+#### 3. Méthode 3 — Override systemd (sans toucher au fichier):  
 paquets installés via apt  
 ```batch
 sudo systemctl edit docker
