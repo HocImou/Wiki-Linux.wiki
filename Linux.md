@@ -813,7 +813,7 @@ sudo systemctl restart my-app
 
 <br>  
   
-2. Méthode 2 — Fichier d’environnement externe (best practice prod)  — EnvironmentFile
+2. Méthode 2 — Fichier d’environnement externe (best practice prod)  — EnvironmentFile  
 [ 1 service = 1 fichier .service + 1 fichier .env ]  
 - fichier .service:   
 décrit comment démarrer le service, il a une structure stable   
@@ -841,7 +841,28 @@ DB_PORT=5432
 JAVA_OPTS=-Xms512m -Xmx1024m
 
 ```
+> Règles importantes :
+> > VAR=valeur  
+> > pas de export  
+> > pas de quotes nécessaires  
+> > pas d’espaces autour du =  
+```batch
 
+ APP_ENV = production # ❌ Mauvais
+
+ APP_ENV=production  # ✅ Bon
+
+```
+Remarque;  
+On pourrais tout à fait avoir plusieurs fichiers env :  
+```batch
+EnvironmentFile=/etc/my-app/my-app.env
+EnvironmentFile=/etc/my-app/secrets.env
+```
+> ➡️ systemd les lit dans l’ordre  
+> ➡️ une variable peut être écrasée  
+<br>  
+  
 <!--StartFragment-->Comparaison avec Docker / Kubernetes (important)
 
 systemd | Docker | Kubernetes
