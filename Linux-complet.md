@@ -1070,8 +1070,39 @@ Ajouter une IP (exemple) :
 # Ajoute une IP supplémentaire à eth0
 sudo ip addr add 192.168.1.30/24 dev eth0
 ```
+<br>
+  
+### 3. Port
+<html>
+<body>
+<!--StartFragment-->
+<p data-start="1988" data-end="2036">Un <strong data-start="1991" data-end="1999">port</strong> identifie un <strong data-start="2013" data-end="2024">service</strong> sur une IP.</p>
 
 
+Élément | Rôle  
+-- | --
+IP | Machine
+Port | Application
+
+</div></div>
+<p data-start="2112" data-end="2122">Exemples :</p>
+<ul data-start="2123" data-end="2197">
+<li data-start="2123" data-end="2136">
+<p data-start="2125" data-end="2136"><code data-start="2125" data-end="2129">80</code> → HTTP</p>
+</li>
+<li data-start="2137" data-end="2152">
+<p data-start="2139" data-end="2152"><code data-start="2139" data-end="2144">443</code> → HTTPS</p>
+</li>
+<li data-start="2153" data-end="2175">
+<p data-start="2155" data-end="2175"><code data-start="2155" data-end="2161">8080</code> → Spring Boot</p>
+</li>
+<li data-start="2176" data-end="2197">
+<p data-start="2178" data-end="2197"><code data-start="2178" data-end="2184">5432</code> → PostgreSQL</p>
+</li>
+</ul>
+<!--EndFragment-->
+</body>
+</html>
 
 
 
