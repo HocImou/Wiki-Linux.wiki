@@ -1103,8 +1103,77 @@ Port | Application
 <!--EndFragment-->
 </body>
 </html>
+<br>
+  
+### 4. Processus (application)  
+Une application est un processus Linux.  
 
+Exemples :  
 
+Java → Spring Boot  
+
+Nginx  
+
+PostgreSQL  
+
+Voir les processus réseau :  
+```batch
+# Voir qui écoute sur quels ports
+ss -tuln
+```
+<br>
+  
+### Comment une requête arrive à l'application  
+```batch
+curl http://192.168.1.20:8080
+```
+Le chemin est :  
+
+1. Le réseau trouve l’IP 192.168.1.20  
+
+2. Le paquet arrive sur l’interface eth0  
+
+3. Linux voit le port 8080  
+
+4. Linux transmet au processus Java  
+
+5. Spring Boot répond  
+
+> 🧠 L’interface reçoit  
+> 🧠 Le port trie  
+> 🧠 L’application traite  
+
+<br>
+  
+Exemple concret : Spring Boot + Interface :  
+```text
+# Configuration Spring Boot
+server:
+  port: 8080
+```
+Par défaut :  
+```text
+# 👉 L’application écoute sur toutes les interfaces
+0.0.0.0:8080
+```
+### Restreindre une application à une IP  
+```text
+server:
+  address: 192.168.1.20
+  port: 8080
+```
+Vérification :  
+```batch
+ss -tuln | grep 8080
+```
+Résultat :
+```batch
+192.168.1.20:8080
+```
+> ⚠️ Si l’interface tombe, l’application tourne toujours mais elle devient injoignable
+> ```batch
+> sudo ip link set eth0 down
+> ```
 
 
 
