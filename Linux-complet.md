@@ -1049,6 +1049,30 @@ ip addr
 > sans interface UP, aucune communication possible  
 > une interface ≠ une application  
 
+<br> 
+  
+### 2. Adresse IP  
+
+Une adresse IP identifie une machine ou une interface sur un réseau.  
+
+Une interface peut avoir plusieurs IP  
+```text
+eth0:
+  192.168.1.10 → dev
+  192.168.1.20 → preprod
+  192.168.1.30 → prod
+
+# 👉 Très courant en environnement serveur
+# 👉 Une seule interface physique, plusieurs contextes logiques
+```
+Ajouter une IP (exemple) : 
+```batch
+# Ajoute une IP supplémentaire à eth0
+sudo ip addr add 192.168.1.30/24 dev eth0
+```
+
+
+
 
 
 
