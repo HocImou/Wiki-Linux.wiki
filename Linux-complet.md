@@ -998,6 +998,57 @@ envFrom:
 
 # Identique à plusieurs EnvironmentFile
 ```
+<br> 
+  
+# Linux Networking — Fondamentaux (Partie 1)  
+
+🎯 Pourquoi le réseau Linux est fondamental. Tout ce qui suit dépend du réseau :  
+
+- applications backend (Spring Boot)  
+- microservices  
+- Docker  
+- Kubernetes  
+- debugging prod (timeouts, services injoignables)  
+
+> 👉 Docker et Kubernetes n’inventent rien  
+> 👉 Ils exploitent le réseau Linux  
+
+## Les briques fondamentales du réseau  
+
+Dans Linux, tout repose sur 4 concepts :  
+
+1-Interface réseau  
+2-Adresse IP  
+3-Port  
+4-Processus (application)  
+
+### 1. Interface réseau  
+
+Une interface réseau est le point d’entrée/sortie réseau d’une machine.  
+
+Exemples :  
+
+* eth0 → carte réseau Ethernet  
+
+* wlan0 → Wi-Fi  
+
+* lo → loopback (localhost)  
+
+* docker0 → réseau Docker  
+
+Voir les interfaces :  
+```batch
+# Liste toutes les interfaces réseau
+ip addr
+
+# Exemple de résultat:
+2: eth0: <UP>
+    inet 192.168.1.20/24
+```
+> 🧠 À retenir :  
+> sans interface UP, aucune communication possible  
+> une interface ≠ une application  
+
 
 
 
