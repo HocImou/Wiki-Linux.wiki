@@ -1175,6 +1175,25 @@ Résultat :
 > sudo ip link set eth0 down
 > ```
 
+<br>  
+Résumé : 
+```batch
+[ Client ]
+    |
+[ Interface ]
+    |
+[ IP ]
+    |
+[ Port ]
+    |
+[ Processus ]
+```
+
+> ✅ À retenir absolument:  
+> * Une interface peut avoir plusieurs IP  
+> * Une application écoute sur une IP + port  
+> * Linux fait le routage  
+> * Docker / Kubernetes reposent sur ce modèle  
 
 
 
