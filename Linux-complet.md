@@ -1176,17 +1176,18 @@ Résultat :
 > ```
 
 <br>  
-Résumé : 
-```batch
-[ Client ]
-    |
-[ Interface ]
-    |
-[ IP ]
-    |
-[ Port ]
-    |
-[ Processus ]
+Résumé :   
+
+```batch  
+[ Client ]  
+    |  
+[ Interface ]  
+    |  
+[ IP ]  
+    |  
+[ Port ]  
+    |  
+[ Processus ]  
 ```
 
 > ✅ À retenir absolument:  
@@ -1195,7 +1196,7 @@ Résumé :
 > * Linux fait le routage  
 > * Docker / Kubernetes reposent sur ce modèle  
 
-
+# Linux Networking — DNS & Résolution de noms (Partie 2)
 
 
 
