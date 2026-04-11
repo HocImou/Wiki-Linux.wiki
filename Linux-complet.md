@@ -1041,6 +1041,9 @@ Voir les interfaces :
 # Liste toutes les interfaces réseau
 ip addr
 
+# Ou bien
+ip link
+
 # Exemple de résultat:
 2: eth0: <UP>
     inet 192.168.1.20/24
@@ -1053,7 +1056,7 @@ ip addr
   
 ### 2. Adresse IP  
 
-Une adresse IP identifie une machine ou une interface sur un réseau.  
+L’adresse IP identifie une machine ou une interface sur un réseau, et le masque détermine quelle partie représente le réseau et quelle partie la machine. Par exemple, 172.17.0.2/16 indique qu’un conteneur appartient à un réseau 172.17.0.0/16..  
 
 Une interface peut avoir plusieurs IP  
 ```text
