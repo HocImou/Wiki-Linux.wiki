@@ -52,6 +52,12 @@ Vérifier :
 git branch --show-current
 ```
 
+Créer la branche distante:
+
+```bash
+git push -u origin US_6133-22
+```
+
 ---
 
 # 3. Enregistrer son travail
